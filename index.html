@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sweet Bites - Online Cake Shop</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="logo/logo.png" alt="logo" />
+            <span class="site-name">Goriber Technology</span>
+        </div>
+        <nav id="navbar">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <section id="home" class="hero">
+        <div class="carousel">
+            <div class="slides">
+                <div class="slide active">
+                    <img src="images/1.jpg" alt="" />
+                    <div class="caption">
+                        <h1>10% less in IPhones</h1>
+                        <p>With Visa,Master Card.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="images/2.jpg" alt="Tasty Red Velvet Cake" />
+                    <div class="caption">
+                        <h1>20% less in Andriod phones</h1>
+                        <p>If you pay through mobile banking.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="images/3.jpg" alt="Fresh Cheesecake" />
+                    <div class="caption">
+                        <h1>Headphone & Earphone</h1>
+                        <p>5% less for new Customer.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="prev" aria-label="Previous Slide">&#10094;</button>
+            <button class="next" aria-label="Next Slide">&#10095;</button>
+        </div>
+    </section>
+
+    
+    <!-- Categories Section -->
+   <section class="categories">
+  <h2>Shop by Category</h2>
+  <div class="category-grid">
+    <div class="category-card">
+      <img src="images/5.jpg" alt="Android Phones" />
+      <button onclick="location.href='android.html'">Android</button>
+    </div>
+    <div class="category-card">
+      <img src="images/6.jpg" alt="iPhone Phones" />
+      <button onclick="location.href='iphone.html'">iPhone</button>
+    </div>
+    <div class="category-card">
+      <img src="images/7.jpg" alt="Earphones" />
+      <button onclick="location.href='earphone.html'">Earphone</button>
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Product Section -->
+    <section class="products">
+        <h2>Our Phones</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/Vivo-iQOO-Z10-Turbo.jpg" alt="Chocolate Cake" />
+                <h3>Vivo iQOO Z10 Turbo</h3>
+                <p>৳35000</p>
+                <button onclick="addToCart('Vivo iQOO Z10 Turbo', 35000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/Realme-12-Pro-Submarine-Blue.jpg" alt="realme" />
+                <h3>Realme 12 Pro</h3>
+                <p>৳38000</p>
+                <button onclick="addToCart('Realme 12 Pro', 38000)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="images/Galaxy-zflip7-Media-Asset-Thumb-1440X960.jpg" alt="Cheesecake" />
+                <h3>Samsung Galaxy Z Flip7</h3>
+                <p>৳120000</p>
+                <button onclick="addToCart('Samsung Galaxy Z Flip7', 120000)">Add to Cart</button>
+            </div>
+            <!-- ... other product cards ... -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>
+            At Goriber Technology, we believe that everyone deserves access to the latest gadgets and tech
+            products without breaking the bank. We started our journey with a simple mission — to bring affordable,
+            high-quality smartphones, accessories, and electronics to every customer, no matter their budget.
+            <br /><br />
+            From budget-friendly mobiles to premium devices, our collection is carefully selected to give you the
+            best value for your money. We pride ourselves on:
+            <br />
+            1. Affordable Prices – Technology for everyone.<br />
+            2. Quality Products – Genuine and reliable.<br />
+            3. Fast Delivery – Get your tech, on time.<br />
+            4. Friendly Support – We’re here to help.
+            <br /><br />
+            Whether you’re upgrading your phone, buying accessories, or looking for the latest gadgets, Goriber
+            Technology is your one-stop destination.
+            <br /><br />
+            Our Promise:<br />
+            We’re not just selling products — we’re building trust with every order.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <p>Email: support@goribertechnology.com</p>
+        <p>Phone: +880 1956343400</p>
+    </section>
+
+    <footer>
+        <p>© 2025 Goriber Technology | All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

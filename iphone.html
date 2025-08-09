@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iPhone Phones - Goriber Technology</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo/logo.png" alt="logo" />
+      <span class="site-name">Goriber Technology</span>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+  </header>
+
+  <section class="products">
+    <h2>iPhone Phones</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="images/6877501e4224bfc03206c286-apple-iphone-14-pro-max-1-tb-space.jpg" alt="iPhone 14 Pro" />
+        <h3>iPhone 14 Pro</h3>
+        <p>৳40000</p>
+        <button onclick="addToCart('iPhone 14 Pro', 1200)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="images/iphone-13-Blue.jpg" alt="iPhone 13" />
+        <h3>iPhone 13</h3>
+        <p>৳35000</p>
+        <button onclick="addToCart('iPhone 13', 1000)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #5fe3d889;
+    color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    margin: 5px;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin: 10px 10px;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5em;
+}
+
+/* Categories Section */
+.categories {
+  padding: 30px;
+  text-align: center;
+  background: url('images/4.jpg') no-repeat center center;
+  background-size: cover;
+  margin: 5px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.category-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.category-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 220px;
+  padding: 10px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.category-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.category-card button {
+  background: #c05fde;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.category-card button:hover {
+  background: #a038be;
+}
+
+
+/* Hero carousel */
+.hero {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    background: white;
+}
+
+.carousel {
+    position: relative;
+    height: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.slides {
+    position: relative;
+    height: 100%;
+}
+
+.slide {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.slide.active {
+    display: block;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.caption {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    color: white;
+    text-shadow: 2px 2px 4px black;
+    background: rgba(0,0,0,0.4);
+    padding: 15px 25px;
+    border-radius: 10px;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.3);
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    user-select: none;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.6);
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+@media (max-width: 600px) {
+    .caption {
+        font-size: 0.9rem;
+        left: 15px;
+        bottom: 15px;
+        padding: 8px 15px;
+    }
+}
+
+/* Products */
+.products {
+    padding: 30px;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product-card button {
+    background: #c05fde;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* About & Contact */
+.about, .contact {
+    padding: 30px;
+    text-align: center;
+    background: rgb(214, 194, 194);
+}
+
+/* Footer */
+footer {
+    background: #0ec0f1;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Responsive nav for mobile */
+@media(max-width: 768px) {
+    nav {
+        display: none;
+        flex-direction: column;
+        background: #69e8d1;
+        padding: 10px;
+    }
+    nav.show {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+}

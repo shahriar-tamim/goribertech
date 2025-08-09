@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Earphones - Goriber Technology</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo/logo.png" alt="logo" />
+      <span class="site-name">Goriber Technology</span>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+  </header>
+
+  <section class="products">
+    <h2>Earphones & Headphones</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="images/c-d-x-PDX_a_82obo-unsplash.jpg" alt="Sony Earbuds" />
+        <h3>Sony Earbuds</h3>
+        <p>৳2550</p>
+        <button onclick="addToCart('Sony Earbuds', 150)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="images/istockphoto-1422851316-1024x1024.jpg" alt="Beats Headphones" />
+        <h3>Beats Headphones</h3>
+        <p>৳5000</p>
+        <button onclick="addToCart('Beats Headphones', 200)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

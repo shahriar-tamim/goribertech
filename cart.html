@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopping Cart - Goriber Technology</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Cart specific styles */
+    .cart-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-item-name {
+      flex: 2;
+      font-weight: bold;
+    }
+    .cart-item-price, .cart-item-remove {
+      flex: 1;
+      text-align: center;
+    }
+    .cart-item-remove button {
+      background: #c05fde;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .cart-summary {
+      text-align: right;
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    .clear-cart-btn {
+      margin-top: 15px;
+      background: #ff6161;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      float: right;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo/logo.png" alt="logo" />
+      <span class="site-name">Goriber Technology</span>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+  </header>
+
+  <main class="cart-container">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <div class="cart-summary" id="cart-total">Total: ৳0</div>
+    <button class="clear-cart-btn" id="clear-cart">Clear Cart</button>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Show cart items
+    function renderCart() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cartItemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+        document.getElementById('cart-total').innerText = 'Total: ৳0';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += Number(item.price);
+        const itemElem = document.createElement('div');
+        itemElem.className = 'cart-item';
+
+        itemElem.innerHTML = `
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">৳${item.price}</div>
+          <div class="cart-item-remove">
+            <button onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+
+        cartItemsContainer.appendChild(itemElem);
+      });
+
+      document.getElementById('cart-total').innerText = `Total: ৳${total.toFixed(2)}`;
+    }
+
+    // Remove item by index
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+      updateCartCount();
+    }
+
+    // Clear all cart
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear your cart?')) {
+        localStorage.removeItem('cart');
+        renderCart();
+        updateCartCount();
+      }
+    });
+
+    // Initial render
+    renderCart();
+  </script>
+</body>
+</html>
